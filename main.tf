@@ -27,13 +27,13 @@ resource "aws_instance" "web" {
   }
 }
 
-resource "aws_s3_bucket" "app_data" {
-  bucket = "hcp-demo-app-data-030626"
-  tags = {
-    Environment = "Demo"
-    Purpose     = "CostEstimation"
-  }
-}
+# resource "aws_s3_bucket" "app_data" {
+#  bucket = "hcp-demo-app-data-030626"
+#  tags = {
+#    Environment = "Demo"
+#    Purpose     = "CostEstimation"
+#  }
+# }
 
 resource "aws_ebs_volume" "web_data" {
   availability_zone = "us-east-1a"
@@ -51,19 +51,19 @@ resource "aws_volume_attachment" "web_data_attach" {
   instance_id = aws_instance.web.id
 }
 
-resource "aws_db_instance" "app_db" {
-  allocated_storage    = 20
-  engine               = "mysql"
-  engine_version       = "8.0"
-  instance_class       = "db.t3.micro"
-  db_name              = "appdb"
-  username             = "admin"
-  password             = "password123"
-  skip_final_snapshot  = true
-  tags = {
-    cost-center = "dev"
-  }
-}
+# resource "aws_db_instance" "app_db" {
+#  allocated_storage    = 20
+#   engine               = "mysql"
+#   engine_version       = "8.0"
+#   instance_class       = "db.t3.micro"
+#   db_name              = "appdb"
+#   username             = "admin"
+#   password             = "password123"
+#   skip_final_snapshot  = true
+#   tags = {
+#     cost-center = "dev"
+#   }
+# }
 
 # Fetch the default VPC
 data "aws_vpc" "default" {
