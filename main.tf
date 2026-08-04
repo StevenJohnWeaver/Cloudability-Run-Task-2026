@@ -20,7 +20,7 @@ provider "aws" {
 
 resource "aws_instance" "web" {
   ami           = "ami-0de716d6197524dd9" # This is a publicly available Amazon Linux 2 AMI
-  instance_type = "t2.small"
+  instance_type = "t2.large"
   availability_zone = "us-east-1a"
   tags = {
     Name = "HelloWorldServer"
@@ -28,13 +28,13 @@ resource "aws_instance" "web" {
   }
 }
 
-# resource "aws_s3_bucket" "app_data" {
-#  bucket = "hcp-demo-app-data-030626"
-#  tags = {
-#    Environment = "Demo"
-#    Purpose     = "CostEstimation"
-#  }
-# }
+resource "aws_s3_bucket" "app_data" {
+ bucket = "hcp-demo-app-data-030626"
+ tags = {
+   Environment = "Demo"
+   Purpose     = "CostEstimation"
+ }
+}
 
 resource "aws_ebs_volume" "web_data" {
   availability_zone = "us-east-1a"
