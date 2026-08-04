@@ -36,7 +36,7 @@ resource "aws_instance" "web" {
 # }
 
 resource "aws_ebs_volume" "web_data" {
-  availability_zone = "us-east-1a"
+  availability_zone = "us-east-1"
   size              = 100
   type              = "gp3"
   tags = {
