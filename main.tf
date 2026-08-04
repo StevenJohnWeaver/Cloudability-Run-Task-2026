@@ -9,7 +9,7 @@ terraform {
     organization = "steve-weaver-demo-org"
 
     workspaces {
-      name = "TF-Cloudability-0925"
+      name = "Cloudability-Run-Task-2026"
     }
   }
 }
@@ -51,19 +51,19 @@ resource "aws_volume_attachment" "web_data_attach" {
   instance_id = aws_instance.web.id
 }
 
-# resource "aws_db_instance" "app_db" {
-#  allocated_storage    = 20
-#   engine               = "mysql"
-#   engine_version       = "8.0"
-#   instance_class       = "db.t3.micro"
-#   db_name              = "appdb"
-#   username             = "admin"
-#   password             = "password123"
-#   skip_final_snapshot  = true
-#   tags = {
-#     cost-center = "dev"
-#   }
-# }
+resource "aws_db_instance" "app_db" {
+ allocated_storage    = 20
+  engine               = "mysql"
+  engine_version       = "8.0"
+  instance_class       = "db.t3.micro"
+  db_name              = "appdb"
+  username             = "admin"
+  password             = "password123"
+  skip_final_snapshot  = true
+  tags = {
+    cost-center = "dev"
+  }
+}
 
 # Fetch the default VPC
 data "aws_vpc" "default" {
